@@ -460,3 +460,238 @@ main {
         font-size: 23px;
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =====================================
+   DISEÑO RESPONSIVE PARA CELULARES
+===================================== */
+
+@media screen and (max-width: 650px) {
+
+    html, body {
+        width: 100%;
+        min-height: 100%;
+        overflow-x: hidden;
+    }
+
+    body {
+        display: flex;
+        flex-direction: column;
+        font-size: 15px;
+    }
+
+    /* SIDEBAR */
+
+    aside {
+        width: 100%;
+        min-height: auto;
+        padding: 18px 16px;
+        border-right: none;
+        border-bottom: 1px solid #e5e5e5;
+    }
+
+    aside h2 {
+        font-size: 21px;
+        margin-bottom: 15px;
+    }
+
+    .add-course {
+        padding: 14px;
+        font-size: 15px;
+    }
+
+    .sidebar {
+        display: flex;
+        flex-direction: row;
+        gap: 8px;
+        overflow-x: auto;
+        margin-top: 15px;
+        padding-bottom: 5px;
+    }
+
+    .sidebar_item {
+        flex: 0 0 auto;
+        min-width: 130px;
+        margin-bottom: 0;
+        padding: 12px;
+    }
+
+    .course-name {
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+
+    /* CONTENIDO PRINCIPAL */
+
+    main {
+        width: 100%;
+        padding: 22px 16px;
+        flex: 1;
+    }
+
+    .welcome {
+        margin-top: 90px;
+        padding: 15px;
+    }
+
+    .welcome h1 {
+        font-size: 26px;
+    }
+
+    .course-header {
+        margin-bottom: 22px;
+    }
+
+    .course-header h1 {
+        font-size: 25px;
+        overflow-wrap: anywhere;
+    }
+
+    .course-header p {
+        font-size: 14px;
+    }
+
+    /* EVALUACIONES */
+
+    .evaluation-section {
+        padding: 18px 14px;
+        border-radius: 12px;
+    }
+
+    .evaluation-section h2 {
+        font-size: 18px;
+    }
+
+    .evaluation-form {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .evaluation-form input {
+        width: 100%;
+        padding: 14px;
+        font-size: 16px;
+    }
+
+    .evaluation-form button {
+        width: 100%;
+        padding: 14px;
+        font-size: 15px;
+    }
+
+    .evaluation-item {
+        padding: 14px 8px;
+    }
+
+    .evaluation-info {
+        overflow-wrap: anywhere;
+    }
+
+    /* DETALLES DE EVALUACIÓN */
+
+    .evaluation-details {
+        padding: 18px 14px;
+        margin-top: 18px;
+    }
+
+    .evaluation-details h2 {
+        font-size: 19px;
+    }
+
+    .evaluation-fields {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .field-group {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .field-group input {
+        width: 100%;
+        padding: 14px;
+        font-size: 16px;
+    }
+
+    .save-evaluation {
+        width: 100%;
+        padding: 14px;
+        font-size: 15px;
+    }
+
+    /* BARRA DE PROGRESO */
+
+    .grade-progress {
+        padding: 18px 14px;
+        margin-bottom: 18px;
+    }
+
+    .grade-progress-header {
+        align-items: flex-start;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .grade-progress-header h2 {
+        font-size: 17px;
+    }
+
+    .grade-number {
+        font-size: 24px;
+    }
+
+    .progress-labels {
+        font-size: 10px;
+    }
+
+    .grade-status {
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .evaluation-result {
+        padding: 13px;
+        font-size: 14px;
+    }
+}
+
+/* TELÉFONOS MUY PEQUEÑOS */
+
+@media screen and (max-width: 380px) {
+
+    main {
+        padding: 16px 12px;
+    }
+
+    aside {
+        padding: 15px 12px;
+    }
+
+    .course-header h1 {
+        font-size: 22px;
+    }
+
+    .grade-number {
+        font-size: 21px;
+    }
+
+    .progress-labels {
+        font-size: 9px;
+    }
+
+}
