@@ -1,6 +1,55 @@
+/* =====================================
+   ESTILO SEGÚN CAPTURA (AZUL MARINO & AZUL)
+===================================== */
+:root {
+    /* Paleta tomada de la captura */
+    --navy-sidebar: #0b192c;
+    --navy-active: #162a45;
+    --navy-hover: rgba(255, 255, 255, 0.08);
+    --navy-border: rgba(255, 255, 255, 0.12);
 
-/* Configuración general */
-* {
+    --blue-btn: #1d5fd6;
+    --blue-btn-hover: #174fb6;
+    --blue-accent: #1d5fd6;
+    --blue-ring: rgba(29, 95, 214, 0.16);
+    --blue-soft: #eef4ff;
+
+    --bg-main: #f4f6fa;
+    --bg-gradient: linear-gradient(115deg, #f7f6f2 0%, #f3f5fa 55%, #eef2fa 100%);
+    --bg-card: #ffffff;
+    --bg-subtle: #f8fafc;
+
+    --text-dark: #111827;
+    --text-body: #374151;
+    --text-muted: #6b7280;
+    --text-on-dark: #f9fafb;
+    --text-on-dark-muted: #9ca3af;
+
+    /* Estados */
+    --pass: #16a34a;
+    --pass-bg: #dcfce7;
+    --pass-text: #166534;
+
+    --warn: #d97706;
+    --warn-bg: #fef3c7;
+    --warn-text: #92400e;
+
+    --danger: #dc2626;
+    --danger-bg: #fee2e2;
+
+    /* Bordes, radios y sombras */
+    --line: #e5e7eb;
+    --line-strong: #d1d5db;
+    --r-sm: 8px;
+    --r-md: 12px;
+    --r-lg: 16px;
+    --shadow-card: 0 2px 10px rgba(15, 23, 42, 0.04);
+    --ease: 0.18s ease;
+}
+
+*,
+*::before,
+*::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -8,273 +57,426 @@
 
 body {
     display: flex;
-    font-family: Arial, sans-serif;
-    background-color: #f5f5f5;
-    color: #333;
     min-height: 100vh;
+    background: var(--bg-gradient);
+    background-color: var(--bg-main);
+    color: var(--text-dark);
+    font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.5;
 }
 
-/* Sidebar */
+button,
+input {
+    font-family: inherit;
+}
+
+:focus-visible {
+    outline: 2px solid var(--blue-accent);
+    outline-offset: 2px;
+}
+
+/* =====================================
+   SIDEBAR AZUL MARINO OSCURO
+===================================== */
 aside {
-    width: 280px;
+    width: 260px;
     min-height: 100vh;
-    background-color: #fff;
-    padding: 25px 20px;
-    border-right: 1px solid #e5e5e5;
     flex-shrink: 0;
+    background-color: var(--navy-sidebar);
+    color: var(--text-on-dark);
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
 }
 
 aside h2 {
-    font-size: 23px;
-    margin-bottom: 25px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text-on-dark);
+    margin-bottom: 20px;
+    padding: 0 4px;
 }
 
-/* Botón agregar curso */
 .add-course {
     width: 100%;
-    padding: 12px;
-    background-color: #f5f5f5;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    background-color: var(--blue-btn);
+    color: #ffffff;
     border: none;
-    border-radius: 8px;
-    color: #444;
-    font-size: 14px;
-    text-align: left;
+    border-radius: var(--r-sm);
+    font-size: 0.88rem;
+    font-weight: 600;
     cursor: pointer;
+    transition: background-color var(--ease);
 }
 
 .add-course:hover {
-    background-color: #eaeaea;
+    background-color: var(--blue-btn-hover);
 }
 
 .add-course span {
-    font-size: 20px;
-    margin-right: 8px;
+    font-size: 1.15rem;
+    line-height: 1;
+    font-weight: 600;
 }
 
-/* Lista de cursos */
 .sidebar {
     list-style: none;
-    margin-top: 20px;
+    margin-top: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
 }
 
 .sidebar_item {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 13px;
-    margin-bottom: 8px;
-    border-radius: 8px;
-    font-size: 14px;
-    transition: background 0.2s;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: var(--r-sm);
+    border: 1px solid var(--navy-border);
+    background-color: transparent;
+    color: var(--text-on-dark);
+    font-size: 0.88rem;
+    font-weight: 500;
+    transition: background-color var(--ease), border-color var(--ease);
 }
 
 .sidebar_item:hover {
-    background-color: #f0f0f0;
+    background-color: var(--navy-hover);
 }
 
 .sidebar_item.active {
-    background-color: #e9edff;
-    color: #4056a1;
+    background-color: var(--navy-active);
+    border-color: rgba(147, 197, 253, 0.25);
+    color: #ffffff;
+    font-weight: 600;
 }
 
 .course-name {
     flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
     cursor: pointer;
 }
 
-/* Botón eliminar */
 .delete-course {
     border: none;
     background: transparent;
-    color: #999;
-    font-size: 16px;
-    cursor: pointer;
-    padding: 5px 8px;
+    color: var(--text-on-dark-muted);
+    font-size: 0.9rem;
+    line-height: 1;
+    padding: 4px 6px;
     border-radius: 5px;
+    cursor: pointer;
+    transition: background-color var(--ease), color var(--ease);
 }
 
 .delete-course:hover {
-    background-color: #ffe5e5;
-    color: #e53935;
+    background-color: rgba(220, 38, 38, 0.2);
+    color: #fca5a5;
 }
 
-/* Área principal */
+/* =====================================
+   ÁREA PRINCIPAL CENTRADA
+===================================== */
 main {
     flex: 1;
-    padding: 40px;
     min-width: 0;
+    width: 100%;
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 36px 40px;
 }
 
-/* Bienvenida */
 .welcome {
+    max-width: 480px;
+    margin: 120px auto 0;
+    padding: 36px 28px;
     text-align: center;
-    margin-top: 150px;
-    color: #777;
+    background-color: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-card);
+    color: var(--text-muted);
 }
 
 .welcome h1 {
-    color: #333;
-    margin-bottom: 12px;
+    font-size: 1.65rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text-dark);
+    margin-bottom: 10px;
 }
 
-/* Encabezado del curso */
 .course-header {
-    margin-bottom: 35px;
+    margin-bottom: 24px;
 }
 
 .course-header h1 {
-    font-size: 28px;
-    margin-bottom: 8px;
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text-dark);
+    margin-bottom: 4px;
 }
 
 .course-header p {
-    color: #888;
-    font-size: 14px;
+    font-size: 0.88rem;
+    color: var(--text-muted);
 }
 
-/* Evaluaciones */
-.evaluation-section {
-    background-color: white;
-    padding: 25px;
-    border-radius: 12px;
-    border: 1px solid #e8e8e8;
-}
-
-.evaluation-section h2 {
-    font-size: 19px;
+/* =====================================
+   PROGRESO DE NOTA
+===================================== */
+.grade-progress {
+    background-color: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    padding: 22px 24px;
     margin-bottom: 20px;
+    box-shadow: var(--shadow-card);
 }
 
-/* Formulario */
+.grade-progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.grade-progress-header h2 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 3px;
+}
+
+.grade-progress-header p {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+}
+
+.grade-number {
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    color: var(--blue-accent);
+    white-space: nowrap;
+}
+
+.grade-number span {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.progress-track {
+    position: relative;
+    width: 100%;
+    height: 10px;
+    background-color: #e5e7eb;
+    border-radius: 999px;
+}
+
+.progress-fill {
+    height: 100%;
+    background-color: var(--blue-accent);
+    border-radius: 999px;
+    transition: width 0.45s ease, background-color var(--ease);
+}
+
+.progress-fill.passed {
+    background-color: var(--pass);
+}
+
+.passing-marker {
+    position: absolute;
+    left: 70%;
+    top: -5px;
+    width: 3px;
+    height: 20px;
+    background-color: #f59e0b;
+    border-radius: 999px;
+    transform: translateX(-50%);
+}
+
+.progress-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.grade-status {
+    margin-top: 16px;
+    padding: 10px 14px;
+    border-radius: var(--r-sm);
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.grade-status.pending {
+    background-color: var(--warn-bg);
+    color: var(--warn-text);
+}
+
+.grade-status.approved {
+    background-color: var(--pass-bg);
+    color: var(--pass-text);
+}
+
+/* =====================================
+   EVALUACIONES Y PANEL DE DETALLES
+===================================== */
+.evaluation-section,
+.evaluation-details {
+    background-color: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    padding: 22px 24px;
+    box-shadow: var(--shadow-card);
+}
+
+.evaluation-details {
+    margin-top: 20px;
+}
+
+.evaluation-section h2,
+.evaluation-details h2 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 16px;
+}
+
 .evaluation-form {
     display: flex;
+    align-items: center;
     gap: 10px;
-    margin-bottom: 25px;
+    margin-bottom: 16px;
+}
+
+.evaluation-form input,
+.field-group input {
+    width: 100%;
+    padding: 10px 12px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-sm);
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    transition: border-color var(--ease), box-shadow var(--ease);
 }
 
 .evaluation-form input {
     flex: 1;
     min-width: 0;
-    padding: 12px;
-    border: 1px solid #ddd;
-    border-radius: 7px;
+}
+
+.evaluation-form input:focus,
+.field-group input:focus {
     outline: none;
+    border-color: var(--blue-accent);
+    box-shadow: 0 0 0 3px var(--blue-ring);
 }
 
-.evaluation-form input:focus {
-    border-color: #7185d5;
-}
-
-.evaluation-form button {
-    padding: 12px 18px;
-    background-color: #4056a1;
-    color: white;
+.evaluation-form button,
+.save-evaluation {
+    padding: 10px 16px;
+    background-color: var(--blue-btn);
+    color: #ffffff;
     border: none;
-    border-radius: 7px;
+    border-radius: var(--r-sm);
+    font-size: 0.88rem;
+    font-weight: 600;
+    white-space: nowrap;
     cursor: pointer;
+    transition: background-color var(--ease);
 }
 
-.evaluation-form button:hover {
-    background-color: #304486;
+.evaluation-form button:hover,
+.save-evaluation:hover {
+    background-color: var(--blue-btn-hover);
 }
 
-/* Lista de evaluaciones */
+.save-evaluation {
+    margin-top: 16px;
+}
+
 .evaluation-list {
     list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
 }
 
 .evaluation-item {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 15px;
-    border-bottom: 1px solid #eee;
-    gap: 10px;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: var(--r-sm);
+    border: 1px solid transparent;
+    transition: background-color var(--ease), border-color var(--ease);
 }
 
-.evaluation-item:last-child {
-    border-bottom: none;
+.evaluation-item:hover {
+    background-color: var(--bg-subtle);
+}
+
+.evaluation-item.selected {
+    background-color: var(--blue-soft);
+    border-color: #bfdbfe;
+    color: var(--blue-accent);
+}
+
+.evaluation-info {
+    flex: 1;
+    min-width: 0;
+    cursor: pointer;
+    font-size: 0.88rem;
+    color: var(--text-body);
+    overflow-wrap: anywhere;
 }
 
 .evaluation-delete {
     border: none;
     background: transparent;
-    color: #999;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    padding: 5px 7px;
+    border-radius: 6px;
     cursor: pointer;
-    font-size: 16px;
-    padding: 5px;
+    transition: background-color var(--ease), color var(--ease);
 }
 
 .evaluation-delete:hover {
-    color: #e53935;
+    background-color: var(--danger-bg);
+    color: var(--danger);
 }
 
 .empty-message {
-    color: #999;
-    font-size: 14px;
-    padding: 10px 0;
-}
-
-/* Adaptación a pantallas pequeñas */
-@media (max-width: 650px) {
-    aside {
-        width: 220px;
-        padding: 20px 12px;
-    }
-
-    main {
-        padding: 20px;
-    }
-
-    .evaluation-form {
-        flex-direction: column;
-    }
-}
-
-
-/* Evaluaciones seleccionables */
-.evaluation-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 15px;
-    border-bottom: 1px solid #eee;
-    gap: 10px;
-}
-
-.evaluation-item.selected {
-    background-color: #eef1ff;
-    border-radius: 8px;
-    color: #4056a1;
-}
-
-.evaluation-info {
-    flex: 1;
-    cursor: pointer;
-}
-
-.evaluation-info:hover {
-    color: #4056a1;
-}
-
-/* Panel de detalles */
-.evaluation-details {
-    margin-top: 25px;
-    padding: 25px;
-    background-color: #fff;
-    border: 1px solid #e8e8e8;
-    border-radius: 12px;
-}
-
-.evaluation-details h2 {
-    margin-bottom: 20px;
-    font-size: 20px;
+    color: var(--text-body);
+    font-size: 0.86rem;
+    padding: 8px 4px;
 }
 
 .evaluation-fields {
     display: flex;
-    gap: 15px;
     flex-wrap: wrap;
+    gap: 14px;
 }
 
 .field-group {
@@ -284,414 +486,141 @@ main {
 
 .field-group label {
     display: block;
-    margin-bottom: 8px;
-    font-size: 14px;
-    color: #555;
-}
-
-.field-group input {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #ddd;
-    border-radius: 7px;
-    font-size: 15px;
-    outline: none;
-}
-
-.field-group input:focus {
-    border-color: #7185d5;
-}
-
-.save-evaluation {
-    margin-top: 20px;
-    padding: 12px 20px;
-    background-color: #4056a1;
-    color: white;
-    border: none;
-    border-radius: 7px;
-    cursor: pointer;
-}
-
-.save-evaluation:hover {
-    background-color: #304486;
+    margin-bottom: 6px;
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--text-body);
 }
 
 .evaluation-result {
-    margin-top: 20px;
-    padding: 15px;
-    background-color: #f5f6fa;
-    border-radius: 8px;
-    color: #444;
-    line-height: 1.8;
+    margin-top: 18px;
+    padding: 14px 16px;
+    background-color: var(--bg-subtle);
+    border-left: 3px solid var(--blue-accent);
+    border-radius: var(--r-sm);
+    color: var(--text-dark);
+    font-size: 0.88rem;
+    line-height: 1.7;
 }
 
 .evaluation-result strong {
-    color: #4056a1;
+    color: var(--blue-accent);
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* PROGRESO DE LA NOTA DEL CURSO */
-.grade-progress {
-    background-color: #fff;
-    padding: 25px;
-    border: 1px solid #e8e8e8;
-    border-radius: 12px;
-    margin-bottom: 25px;
-}
-
-.grade-progress-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 25px;
-    gap: 15px;
-}
-
-.grade-progress-header h2 {
-    font-size: 19px;
-    margin-bottom: 7px;
-}
-
-.grade-progress-header p {
-    font-size: 13px;
-    color: #888;
-}
-
-.grade-number {
-    font-size: 28px;
-    font-weight: bold;
-    color: #4056a1;
-    white-space: nowrap;
-}
-
-.grade-number span {
-    font-size: 14px;
-    color: #999;
-    font-weight: normal;
-}
-
-/* Barra */
-.progress-track {
-    position: relative;
-    width: 100%;
-    height: 13px;
-    background-color: #eeeeee;
-    border-radius: 20px;
-    overflow: visible;
-}
-
-.progress-fill {
-    height: 100%;
-    background-color: #7185d5;
-    border-radius: 20px;
-    transition: width 0.5s ease;
-}
-
-.progress-fill.passed {
-    background-color: #2eaa70;
-}
-
-/* Marcador de aprobación */
-.passing-marker {
-    position: absolute;
-    left: 70%;
-    top: -5px;
-    height: 23px;
-    width: 3px;
-    background-color: #e09a35;
-    border-radius: 3px;
-    transform: translateX(-50%);
-}
-
-/* Etiquetas */
-.progress-labels {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 12px;
-    font-size: 12px;
-    color: #888;
-}
-
-/* Estado */
-.grade-status {
-    margin-top: 20px;
-    padding: 12px;
-    border-radius: 7px;
-    font-size: 14px;
-}
-
-.grade-status.pending {
-    background-color: #fff5e5;
-    color: #a66b16;
-}
-
-.grade-status.approved {
-    background-color: #e6f6ed;
-    color: #248653;
-}
-
-/* Móviles */
-@media (max-width: 650px) {
-    .grade-progress {
-        padding: 18px;
-    }
-
-    .grade-progress-header h2 {
-        font-size: 17px;
-    }
-
-    .grade-number {
-        font-size: 23px;
-    }
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 /* =====================================
-   DISEÑO RESPONSIVE PARA CELULARES
+   RESPONSIVE
 ===================================== */
-
-@media screen and (max-width: 650px) {
-
-    html, body {
+@media (max-width: 768px) {
+    html,
+    body {
         width: 100%;
-        min-height: 100%;
         overflow-x: hidden;
     }
 
     body {
-        display: flex;
         flex-direction: column;
-        font-size: 15px;
     }
-
-    /* SIDEBAR */
 
     aside {
         width: 100%;
         min-height: auto;
         padding: 18px 16px;
-        border-right: none;
-        border-bottom: 1px solid #e5e5e5;
     }
 
     aside h2 {
-        font-size: 21px;
-        margin-bottom: 15px;
-    }
-
-    .add-course {
-        padding: 14px;
-        font-size: 15px;
+        font-size: 1.15rem;
+        margin-bottom: 14px;
+        padding: 0;
     }
 
     .sidebar {
-        display: flex;
         flex-direction: row;
-        gap: 8px;
         overflow-x: auto;
-        margin-top: 15px;
-        padding-bottom: 5px;
+        gap: 8px;
+        margin-top: 12px;
+        padding-bottom: 4px;
     }
 
     .sidebar_item {
         flex: 0 0 auto;
-        min-width: 130px;
-        margin-bottom: 0;
-        padding: 12px;
+        min-width: 135px;
     }
-
-    .course-name {
-        overflow: hidden;
-        white-space: nowrap;
-        text-overflow: ellipsis;
-    }
-
-    /* CONTENIDO PRINCIPAL */
 
     main {
         width: 100%;
+        max-width: none;
+        margin: 0;
         padding: 22px 16px;
-        flex: 1;
     }
 
     .welcome {
-        margin-top: 90px;
-        padding: 15px;
-    }
-
-    .welcome h1 {
-        font-size: 26px;
+        margin-top: 48px;
+        padding: 24px 18px;
     }
 
     .course-header {
-        margin-bottom: 22px;
+        text-align: center;
     }
 
     .course-header h1 {
-        font-size: 25px;
+        font-size: 1.5rem;
         overflow-wrap: anywhere;
     }
 
-    .course-header p {
-        font-size: 14px;
+    .grade-progress,
+    .evaluation-section,
+    .evaluation-details {
+        padding: 18px 16px;
     }
 
-    /* EVALUACIONES */
-
-    .evaluation-section {
-        padding: 18px 14px;
-        border-radius: 12px;
+    .grade-progress-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        margin-bottom: 20px;
     }
 
-    .evaluation-section h2 {
-        font-size: 18px;
+    .grade-number {
+        font-size: 1.5rem;
     }
 
     .evaluation-form {
-        display: flex;
         flex-direction: column;
-        gap: 10px;
+        align-items: stretch;
     }
 
-    .evaluation-form input {
-        width: 100%;
-        padding: 14px;
+    .evaluation-form input,
+    .field-group input {
         font-size: 16px;
     }
 
-    .evaluation-form button {
+    .evaluation-form button,
+    .save-evaluation {
         width: 100%;
-        padding: 14px;
-        font-size: 15px;
-    }
-
-    .evaluation-item {
-        padding: 14px 8px;
-    }
-
-    .evaluation-info {
-        overflow-wrap: anywhere;
-    }
-
-    /* DETALLES DE EVALUACIÓN */
-
-    .evaluation-details {
-        padding: 18px 14px;
-        margin-top: 18px;
-    }
-
-    .evaluation-details h2 {
-        font-size: 19px;
+        padding: 12px 16px;
     }
 
     .evaluation-fields {
         flex-direction: column;
-        gap: 16px;
     }
 
     .field-group {
-        width: 100%;
         min-width: 0;
-    }
-
-    .field-group input {
-        width: 100%;
-        padding: 14px;
-        font-size: 16px;
-    }
-
-    .save-evaluation {
-        width: 100%;
-        padding: 14px;
-        font-size: 15px;
-    }
-
-    /* BARRA DE PROGRESO */
-
-    .grade-progress {
-        padding: 18px 14px;
-        margin-bottom: 18px;
-    }
-
-    .grade-progress-header {
-        align-items: flex-start;
-        gap: 8px;
-        flex-wrap: wrap;
-    }
-
-    .grade-progress-header h2 {
-        font-size: 17px;
-    }
-
-    .grade-number {
-        font-size: 24px;
-    }
-
-    .progress-labels {
-        font-size: 10px;
-    }
-
-    .grade-status {
-        font-size: 13px;
-        line-height: 1.5;
-    }
-
-    .evaluation-result {
-        padding: 13px;
-        font-size: 14px;
     }
 }
 
-/* TELÉFONOS MUY PEQUEÑOS */
-
-@media screen and (max-width: 380px) {
-
-    main {
-        padding: 16px 12px;
-    }
-
+@media (max-width: 380px) {
+    main,
     aside {
-        padding: 15px 12px;
+        padding-left: 12px;
+        padding-right: 12px;
     }
 
     .course-header h1 {
-        font-size: 22px;
-    }
-
-    .grade-number {
-        font-size: 21px;
+        font-size: 1.35rem;
     }
 
     .progress-labels {
-        font-size: 9px;
+        font-size: 0.72rem;
     }
-
 }
